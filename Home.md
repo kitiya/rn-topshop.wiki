@@ -324,3 +324,97 @@ export default ProductItem;
     );
   };
 ```
+
+
+
+## 165. Adding Touchable Component
+
+### <u>Project Code</u>
+#### `navigation/shopNavigator.js`
+``` js
+import ProductDetailScreen from "../screens/shop/ProductDetailScreen";
+const ProductsNavigator = createStackNavigator(
+  {
+    ProductsOverview: ProductsOverviewScreen,
+    ProductDetail: ProductDetailScreen,
+  },
+  // more code..
+);
+```
+
+#### `screens/shop/ProductsOverviewScreen.js`
+``` js
+const renderProductItem = (itemData) => {
+    return (
+      <ProductItem
+        // more code..
+        onViewDetail={() => {
+          props.navigation.navigate("ProductDetail", {
+            productId: itemData.item.id,
+            productTitle: itemData.item.title,
+          });
+        }}
+      />
+    );
+  };
+```
+
+
+#### `screens/shop/ProductDetailScreen.js`
+``` js
+import React from "react";
+import { View, Text } from "react-native";
+import { useSelector } from "react-redux";
+
+const ProductDetailScreen = (props) => {
+  const productId = props.navigation.getParam("productId");
+  const selectedProduct = useSelector((state) =>
+    state.products.availableProducts.find((prod) => prod.id === productId)
+  );
+
+  return (
+    <View>
+      <Text>{selectedProduct.title}</Text>
+    </View>
+  );
+};
+
+ProductDetailScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: navData.navigation.getParam("productTitle"),
+  };
+};
+```
+
+
+#### `components/shop/ProductItem.js`
+``` js
+import { TouchableOpacity, TouchableNativeFeedback, Platform, } from "react-native";
+
+const ProductItem = (props) => {
+  let TouchableComponent = TouchableOpacity;
+
+  if (Platform.OS === "android" && Platform.Version >= 21)
+    TouchableComponent = TouchableNativeFeedback;
+
+  return (
+    <View style={styles.productContainer}>
+      <View style={styles.touchableContainer}>
+        <TouchableComponent onPress={props.onViewDetail} useForeground>
+          <View>
+            // more code...
+          </View>
+        </TouchableComponent>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  // more code...
+  touchableContainer: {
+    overflow: "hidden",
+    borderRadius: 10,
+  },
+});
+```
