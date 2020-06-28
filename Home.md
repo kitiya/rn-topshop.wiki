@@ -9,19 +9,16 @@
 ```
 $ expo init rn-topshop-app
 $ cd rn-testy-recipes
-$ npm start
+$ yarn start
 ```
 
 
 ### Installing dependencies
 ```
-$ npm install redux react-redux
-$ npm install react-navigation react-navigation-header-buttons
+$ yarn add redux react-redux
+$ yarn add react-navigation react-navigation-header-buttons
 
-$ expo install react-native-gesture-handler react-native-reanimated react-native-screens
-
-?? npm install react-navigation-stack @react-native-community/masked-view react-native-safe-area-context
-?? npm install --save react-navigation-stack
+$ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
 ```
 
 
