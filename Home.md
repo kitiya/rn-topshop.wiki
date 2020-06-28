@@ -144,7 +144,7 @@ export default (state = initialState, action) => {
 ```
 
 
-### `app.js`
+### `App.js`
 ``` js
 import { createStore, combineReducers } from "redux";
 import { Provider } from "react-redux";
@@ -162,6 +162,75 @@ export default function App() {
       <View style={styles.container}>
         <Text>Redux store setup!</Text>
       </View>
+    </Provider>
+  );
+}
+```
+
+
+
+## 163. Setting Up a Navigator
+### <u>Project Code</u>
+#### `navigation/shopNavigator.js`
+``` js
+import { createAppContainer } from "react-navigation";
+import { createStackNavigator } from "react-navigation-stack";
+import { Platform } from "react-native";
+
+import ProductsOverviewScreen from "../screens/shop/ProductsOverviewScreen";
+import Colors from "../constants/Colors";
+
+const ProductsNavigator = createStackNavigator(
+  {
+    ProductsOverview: ProductsOverviewScreen,
+  },
+  {
+    defaultNavigationOptions: {
+      headerStyle: {
+        backgroundColor: Platform.OS === "android" ? Colors.primary : "",
+      },
+      headerTintColor:
+        Platform.OS === "android" ? Colors.light : Colors.primary,
+    },
+  }
+);
+
+export default createAppContainer(ProductsNavigator);
+```
+
+
+#### `screen/shop/ProductsOverviewScreen.js`
+``` js
+import { useSelector } from "react-redux";
+
+const ProductsOverviewScreen = (props) => {
+
+  // added new
+  const availableProducts = useSelector(
+    (state) => state.products.availableProducts
+  );
+
+  return (
+    <View>
+      <FlatList
+        keyExtractor={(item) => item.id} // older version only
+        data={availableProducts}
+        renderItem={itemData => <Text>{itemData.item.title}</Text>}
+      />
+    </View>
+  );
+};
+```
+
+
+#### `App.js`
+``` js
+import ShopNavigator from "./navigation/shopNavigator";
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <ShopNavigator />
     </Provider>
   );
 }
