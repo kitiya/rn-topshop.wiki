@@ -13,12 +13,37 @@ $ yarn start
 ```
 
 
-### Installing dependencies
+### Installing `redux` and `react-redux` dependencies
 ```
 $ yarn add redux react-redux
-$ yarn add react-navigation react-navigation-header-buttons
+```
 
+### Installing `react-navigation` dependencies
+```
+$ yarn add react-navigation 
+$ yarn add react-navigation-header-buttons
+```
+
+### Installing dependencies into an Expo managed project
+
+* `react-native-gesture-handler`
+* `react-native-reanimated`
+* `react-native-screens`
+* `react-native-safe-area-context`
+* `@react-native-community/masked-view`
+
+```
 $ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
+```
+
+
+### Installing different navigators
+If you're using [`React Navigation v4`](https://reactnavigation.org/docs/4.x/getting-started/) or higher, you need to install the different navigators which we'll use in this tutorial (`StackNavigator`, `DrawerNavigator`, `TabsNavigator`) separately with `v3` and lower, it was part of `react-navigation` itself).
+
+```
+yarn add react-navigation-stack
+yarn add react-navigation-tabs
+yarn add react-navigation-drawer
 ```
 
 
