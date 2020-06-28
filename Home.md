@@ -46,6 +46,10 @@ yarn add react-navigation-tabs
 yarn add react-navigation-drawer
 ```
 
+### Installing [`expo-font`](https://docs.expo.io/versions/latest/sdk/font/)
+```
+$ expo install expo-font
+```
 
 ### Creating files & folders
 * components
