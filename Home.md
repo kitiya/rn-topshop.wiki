@@ -418,3 +418,39 @@ const styles = StyleSheet.create({
   },
 });
 ```
+
+
+
+
+## 166. Working on the Product Detail Screen
+### <u>Project Code</u>
+#### `screens/shop/ProductDetailScreen.js`
+``` js
+const ProductDetailScreen = (props) => {
+  return (
+    <ScrollView>
+      <Image style={styles.image} source={{ uri: selectedProduct.imageUrl }} />
+      <View style={styles.actionsContainer}>
+        <Button title="Add to Cart" onPress={() => {}} color={Colors.primary} />
+      </View>
+      <Text style={styles.price}>${selectedProduct.price.toFixed(2)}</Text>
+      <Text style={styles.description}>{selectedProduct.description}</Text>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  image: { width: "100%", height: 300 },
+  actionsContainer: {
+    marginVertical: 10,
+    alignItems: "center",
+  },
+  price: {
+    fontSize: 20,
+    color: Colors.grey,
+    textAlign: "center",
+    marginVertical: 20,
+  },
+  description: { fontSize: 14, textAlign: "center", marginHorizontal: 20 },
+});
+```
