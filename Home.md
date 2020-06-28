@@ -18,7 +18,7 @@ $ yarn start
 $ yarn add redux react-redux
 ```
 
-### Installing `react-navigation` dependencies
+### Installing `react-navigation` dependencies | [Link](https://reactnavigation.org/docs/4.x/getting-started)
 ```
 $ yarn add react-navigation 
 $ yarn add react-navigation-header-buttons
@@ -26,11 +26,11 @@ $ yarn add react-navigation-header-buttons
 
 ### Installing dependencies into an Expo managed project
 
-* `react-native-gesture-handler`
-* `react-native-reanimated`
-* `react-native-screens`
-* `react-native-safe-area-context`
-* `@react-native-community/masked-view`
+* react-native-gesture-handler
+* react-native-reanimated
+* react-native-screens
+* react-native-safe-area-context
+* @react-native-community/masked-view
 
 ```
 $ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
