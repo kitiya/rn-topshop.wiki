@@ -891,3 +891,134 @@ import * as ordersActions from "../../store/actions/orders";
   />
 
 ```
+
+
+
+## 173. SideDrawer & the orders screen
+### Installing `yarn add react-navigation-drawer`
+```
+$ yarn add react-navigation-drawer
+```
+
+### <u>Project Code</u>
+#### `navigation/shopNavigator.js`
+``` js
+import React from "react";
+import { createDrawerNavigator } from "react-navigation-drawer";
+import { Ionicons } from "@expo/vector-icons";
+import OrdersScreen from "../screens/shop/OrdersScreen";
+
+const ProductsNavigator = createStackNavigator(
+  {
+    ProductsOverview: ProductsOverviewScreen,
+    ProductDetail: ProductDetailScreen,
+    Cart: CartScreen,
+  },
+  {
+    // added new
+    navigationOptions: {
+      drawerIcon: (drawerConfig) => (
+        <Ionicons
+          name={Platform.OS === "android" ? "md-cart" : "ios-cart"}
+          size={23}
+          color={drawerConfig.tintColor}
+        />
+      ),
+    },
+    defaultNavigationOptions: defaultNavOptions,
+  }
+);
+
+const OrdersNavigator = createStackNavigator(
+  { Orders: OrdersScreen },
+  {
+    navigationOptions: {
+      drawerIcon: (drawerConfig) => (
+        <Ionicons
+          name={Platform.OS === "android" ? "md-list" : "ios-list"}
+          size={23}
+          color={drawerConfig.tintColor}
+        />
+      ),
+    },
+    defaultNavigationOptions: defaultNavOptions,
+  }
+);
+
+const ShopNavigator = createDrawerNavigator(
+  {
+    Products: ProductsNavigator,
+    Orders: OrdersNavigator,
+  },
+  {
+    contentOptions: {
+      activeTintColor: Colors.primary,
+    },
+  }
+);
+
+export default createAppContainer(ShopNavigator);
+```
+
+
+#### `screens/shop/OrdersScreen.js` (new)
+``` js
+import React from "react";
+import { FlatList, Text, Platform } from "react-native";
+import { useSelector } from "react-redux";
+import { HeaderButtons, Item } from "react-navigation-header-buttons";
+
+import HeaderButton from "../../components/UI/HeaderButton";
+
+const OrdersScreen = (props) => {
+  const orders = useSelector((state) => state.orders.orders);
+
+  return (
+    <FlatList
+      keyExtractor={(item) => item.id}
+      data={orders}
+      renderItem={(itemData) => <Text>{itemData.item.totalAmount}</Text>}
+    />
+  );
+};
+
+OrdersScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: "Your Orders",
+    headerLeft: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Menu"
+          iconName={Platform.OS === "android" ? "md-menu" : "ios-menu"}
+          onPress={() => {
+            navData.navigation.toggleDrawer();
+          }}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+
+export default OrdersScreen;
+```
+
+
+#### `screens/shop/ProductsOverviewScreen.js`
+``` js
+ProductsOverviewScreen.navigationOptions = (navData) => {
+  return {
+    // more code..
+    headerLeft: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Menu"
+          iconName={Platform.OS === "android" ? "md-menu" : "ios-menu"}
+          onPress={() => {
+            navData.navigation.toggleDrawer();
+          }}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+```
