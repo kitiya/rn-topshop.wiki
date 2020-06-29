@@ -498,5 +498,147 @@ export default function App() {
     </Provider>
   );
 }
+```
 
+
+
+## 169. Implementing Header Buttons
+### <u>Project Code</u>
+#### `components/UI/HeaderButton.js`
+``` js
+import React from "react";
+import { Platform } from "react-native";
+import { HeaderButton } from "react-navigation-header-buttons";
+import { Ionicons } from "@expo/vector-icons";
+
+import Colors from "../../constants/Colors";
+
+const CustomHeaderButton = (props) => {
+  return (
+    <HeaderButton
+      // forward all the props from a parent
+      {...props}
+      // expecting a vector icon
+      IconComponent={Ionicons}
+      // icon styling
+      iconSize={23}
+      color={Platform.OS === "android" ? Colors.light : Colors.primary}
+    />
+  );
+};
+
+export default CustomHeaderButton;
+```
+
+#### `navigation/shopNavigator.js`
+``` js
+import CartScreen from "../screens/shop/CartScreen";
+
+const ProductsNavigator = createStackNavigator(
+  {
+    ProductsOverview: ProductsOverviewScreen,
+    ProductDetail: ProductDetailScreen,
+
+    // added new
+    Cart: CartScreen,
+  },
+};
+```
+
+
+#### `screens/shop/CartScreen.js`
+``` js
+import React from "react";
+import { View, Text, FlatList, Button, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
+
+import Colors from "../../constants/Colors";
+
+const CartScreen = (props) => {
+  const cartTotalAmount = useSelector((state) => state.cart.totalAmount);
+  const cartItems = useSelector((state) => {
+    const transformedCardItems = [];
+
+    // convert the cartItems object into an array***
+    for (const key in state.cart.items) {
+      transformedCardItems.push({
+        productId: key,
+        productTitle: state.cart.items[key].productTitle,
+        productPrice: state.cart.items[key].productPrice,
+        quantity: state.cart.items[key].quantity,
+        sum: state.cart.items[key].sum,
+      });
+    }
+
+    return transformedCardItems;
+  });
+
+  return (
+    <View style={styles.screen}>
+      <View style={styles.summaryContainer}>
+        <Text style={styles.summaryText}>
+          Total:{" "}
+          <Text style={styles.amount}>${cartTotalAmount.toFixed(2)}</Text>
+        </Text>
+        <Button
+          color={Colors.accent}
+          title="Order Now"
+          disabled={cartItems.length === 0}
+        />
+      </View>
+      <View>
+        <Text>CART ITEMS</Text>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  screen: { margin: 20 },
+  summaryContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20,
+    padding: 10,
+    shadowColor: Colors.dark,
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 8,
+    elevation: 5,
+    borderRadius: 10,
+    backgroundColor: Colors.light,
+  },
+  summaryText: {
+    fontFamily: "open-sans-bold",
+    fontSize: 18,
+  },
+  amount: { color: Colors.primary },
+});
+
+export default CartScreen;
+```
+
+
+#### `screens/shop/ProductsOverviewScreen.js`
+``` js
+import HeaderButton from "../../components/UI/HeaderButton";
+import ProductDetailScreen from "./ProductDetailScreen";
+
+ProductDetailScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: "All Products",
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="cart"
+          iconName={Platform.OS === "android" ? "md-cart" : "ios-cart"}
+          onPress={() => {
+            navData.navigation.navigate("Cart");
+          }}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
 ```
