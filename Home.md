@@ -800,6 +800,94 @@ const CartScreen = (props) => {
     </View>
   );
 };
+```
 
+
+## 172. Adding Redux logic for orders
+### <u>Project Code</u>
+#### `model/order.js` (New)
+``` js
+class Order {
+  constructor(id, items, totalAmount, date) {
+    this.id = id;
+    this.items = items;
+    this.totalAmount = totalAmount;
+    this.date = date;
+  }
+}
+
+export default Order;
+```
+
+#### `store/actions/orders.js` (New)
+``` js
+export const ADD_ORDER = "ADD_ORDER";
+
+export const addOrder = (cartItems, totalAmount) => {
+  return {
+    type: ADD_ORDER,
+    orderData: {
+      items: cartItems,
+      amount: totalAmount,
+    },
+  };
+};
+
+```
+
+#### `store/reducers/orders.js` (New)
+``` js
+import { ADD_ORDER } from "../actions/orders";
+import Order from "../../models/order";
+
+const initialState = {
+  orders: [],
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case ADD_ORDER:
+      const newOrder = new Order(
+        new Date().toString(),
+        action.orderData.items,
+        action.orderData.amount,
+        new Date()
+      );
+
+      return {
+        ...state,
+        orders: state.orders.concat(newOrder),
+      };
+  }
+  return state;
+};
+```
+
+
+#### `App.js`
+* Register `ordersReducer` to the rootReducer
+``` js
+import ordersReducer from "./store/reducers/orders";
+
+const rootReducer = combineReducers({
+  products: productsReducer,
+  cart: cartReducer,
+
+  // added new
+  orders: ordersReducer,
+});
+```
+
+
+#### `screens/shop/CartScreen.js`
+``` js
+import * as ordersActions from "../../store/actions/orders";
+
+  <Button
+    title="Order Now"
+    onPress={() => {
+      dispatch(ordersActions.addOrder(cartItems, cartTotalAmount));
+    }}
+  />
 
 ```
