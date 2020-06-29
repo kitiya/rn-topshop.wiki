@@ -1022,3 +1022,37 @@ ProductsOverviewScreen.navigationOptions = (navData) => {
   };
 };
 ```
+
+
+## 174. Clearing the Cart
+### <u>Project Code</u>
+#### `store/reducers/cart.js`
+``` js
+import { ADD_ORDER } from "../actions/orders";
+
+const initialState = {
+  items: {},
+  totalAmount: 0,
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case ADD_TO_CART:
+      // more code..
+
+    case REMOVE_FROM_CART:
+      // more code..
+
+    case ADD_ORDER:
+      /* solution from the course */
+      // return initialState; 
+
+      /* Kty's solution */
+      return {
+        ...state,
+        ...initialState,
+      };
+  }
+  return state;
+};
+```
