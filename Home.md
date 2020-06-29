@@ -727,12 +727,6 @@ const CartScreen = (props) => {
 ### <u>Project Code</u>
 #### `store/actions/cart.js`
 ``` js
-
-```
-
-
-#### `store/actions/cart.js`
-``` js
 export const REMOVE_FROM_CART = "REMOVE_FROM_CART";
 
 export const removeFromCart = (productId) => {
