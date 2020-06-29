@@ -1056,3 +1056,103 @@ export default (state = initialState, action) => {
   return state;
 };
 ```
+
+
+
+## 175. Styling order items, Using `moment` for datetime
+### Installing [`moment`](https://momentjs.com/)
+```
+$ yarn add moment
+```
+
+### JavaScript Gettger
+The [`get`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get) syntax binds an object property to a function that will be called when that property is looked up.
+
+### <u>Project Code</u>
+#### `models/order.js`
+``` js
+import moment from "moment";
+
+class Order {
+  constructor(id, items, totalAmount, date) {
+    // more code..
+  }
+
+  get readableDate() {
+    return moment(this.date).format("MMMM Do YYYY, hh:mm");
+  }
+}
+
+export default Order;
+```
+
+
+#### `screens/shop/OrdersScreen.js`
+``` js
+import OrderItem from "../../components/shop/OrderItem";
+
+const OrdersScreen = (props) => {
+  const orders = useSelector((state) => state.orders.orders);
+
+  return (
+    <FlatList
+      keyExtractor={(item) => item.id}
+      data={orders}
+      renderItem={(itemData) => (
+        <OrderItem
+          amount={itemData.item.totalAmount}
+
+          // calling the `readableDate` property
+          date={itemData.item.readableDate}
+        />
+      )}
+    />
+  );
+};
+```
+
+
+#### `components/shop/OrderItem.js` (new)
+``` js
+import React from "react";
+import { View, Text, StyleSheet, Button } from "react-native";
+import CartItem from "./CartItem";
+import Colors from "../../constants/Colors";
+
+const OrderItem = (props) => {
+  return (
+    <View style={styles.orderItem}>
+      <View style={styles.summary}>
+        <Text style={styles.totalAmount}>${props.amount.toFixed(2)}</Text>
+        <Text style={styles.date}>{props.date}</Text>
+      </View>
+      <Button color={Colors.primary} title="Show Details" />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  orderItem: {
+    margin: 20,
+    padding: 10,
+    shadowColor: Colors.dark,
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 8,
+    elevation: 5,
+    borderRadius: 10,
+    backgroundColor: Colors.light,
+    alignItems: "center",
+  },
+  summary: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "100%",
+  },
+  totalAmount: { fontFamily: "open-sans-bold", fontSize: 16 },
+  date: { fontFamily: "open-sans", fontSize: 16, color: Colors.grey },
+});
+
+export default OrderItem;
+```
