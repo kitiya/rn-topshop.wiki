@@ -720,3 +720,92 @@ const CartScreen = (props) => {
   );
 };
 ```
+
+
+
+## 171. Adding logic to delete items
+### <u>Project Code</u>
+#### `store/actions/cart.js`
+``` js
+
+```
+
+
+#### `store/actions/cart.js`
+``` js
+export const REMOVE_FROM_CART = "REMOVE_FROM_CART";
+
+export const removeFromCart = (productId) => {
+  return {
+    type: REMOVE_FROM_CART,
+    pid: productId,
+  };
+};
+```
+
+
+#### `store/reducers/cart.js`
+``` js
+import { REMOVE_FROM_CART } from "../actions/cart";
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case ADD_TO_CART:
+      // more code...
+
+    case REMOVE_FROM_CART:
+      const selectedCartItem = state.items[action.pid];
+      const currentQty = selectedCartItem.quantity;
+      let updatedCartItems;
+
+      if (currentQty > 1) {
+        // need to reduce it, not erase it
+        const updatedCartItem = new CartItem(
+          selectedCartItem.quantity - 1,
+          selectedCartItem.productPrice,
+          selectedCartItem.productTitle,
+          selectedCartItem.sum - selectedCartItem.productPrice
+        );
+        updatedCartItems = { ...state.items, [action.pid]: updatedCartItem };
+      } else {
+        // erase it
+        updatedCartItems = { ...state.items };
+        delete updatedCartItems[action.pid];
+      }
+
+      return {
+        ...state,
+        items: updatedCartItems,
+        totalAmount: state.totalAmount - selectedCartItem.productPrice,
+      };
+      break;
+  }
+  return state;
+};
+```
+
+
+#### `screens/shop/CartScreen.js`
+``` js
+import { useSelector, useDispatch } from "react-redux";
+import * as cartActions from "../../store/actions/cart";
+
+const CartScreen = (props) => {
+  const dispatch = useDispatch();
+
+  return (
+    <View style={styles.screen}>
+      // more code..
+          
+      <CartItem
+        // added new
+        onRemove={() => {
+          dispatch(cartActions.removeFromCart(itemData.item.productId));
+        }}
+      />
+    </View>
+  );
+};
+
+
+```
