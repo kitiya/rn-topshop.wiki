@@ -1305,7 +1305,7 @@ export default UserProductsScreen;
 
 
 
-## 1178. Reorganizing the `ProductItem` component
+## 178. Reorganizing the `ProductItem` component
 ### <u>Project Code</u>
 #### `components/shop/ProductItem.js`
 * Customized the buttons inside the `TouchableComponent`, so the `ProductItem` component can be reusable in both `ProductsOverviewScreen` and `UserProductsScreen` screens
@@ -1366,4 +1366,105 @@ const ProductsOverviewScreen = (props) => {
     />
   </ProductItem>
 };
+```
+
+
+## 179. Deleting a Product item
+### <u>Project Code</u>
+#### `store/action/products.js`
+``` js
+export const DELETE_PRODUCT = "DELETE_PRODUCT";
+
+export const deleteProduct = (productId) => {
+  return {
+    type: DELETE_PRODUCT,
+    pid: productId,
+  };
+};
+```
+
+#### `store/reducer/products.js`
+``` js
+import PRODUCTS from "../../data/dummy-data";
+import { DELETE_PRODUCT } from "../actions/products";
+
+const initialState = {
+  availableProducts: PRODUCTS,
+  userProducts: PRODUCTS.filter((product) => product.ownerId === "u1"),
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case DELETE_PRODUCT:
+      return {
+        ...state,
+        availableProducts: state.userProducts.filter(
+          (product) => product.id !== action.pid
+        ),
+        userProducts: state.userProducts.filter(
+          (product) => product.id !== action.pid
+        ),
+      };
+  }
+  return state;
+};
+```
+
+
+#### `store/reducer/carts.js`
+``` js
+import { DELETE_PRODUCT } from "../actions/products";
+
+const initialState = {
+  items: {},
+  totalAmount: 0,
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    // more code..
+
+    case DELETE_PRODUCT: {
+      if (!state.items[action.pid]) {
+        return state;
+      }
+
+      const updatedItems = { ...state.items };
+      const itemTotal = state.items[action.pid].sum;
+      delete updatedItems[action.pid];
+
+      return {
+        ...state,
+        items: updatedItems,
+        totalAmount: state.totalAmount - itemTotal,
+      };
+    }
+  }
+  return state;
+};
+```
+
+
+#### `screens/user/UserProductsScreen.js`
+``` js
+import { useDispatch } from "react-redux";
+import * as productsActions from "../../store/actions/products";
+
+const UserProductsScreen = (props) => {
+  const dispatch = useDispatch();
+
+  return (
+    // more code..
+
+    <ProductItem>
+      <Button
+        title="Delete"
+        onPress={() => {
+          dispatch(productsActions.deleteProduct(itemData.item.id));
+        }}
+      />
+    </ProductItem>
+  );
+};
+
 ```
