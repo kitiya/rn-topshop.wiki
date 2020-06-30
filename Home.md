@@ -1156,3 +1156,66 @@ const styles = StyleSheet.create({
 
 export default OrderItem;
 ```
+
+
+
+## 176. Making the 'Show Details' button works
+### <u>Project Code</u>
+#### `screens/shop/OrdersScreen.js`
+``` js
+<OrderItem
+  amount={itemData.item.totalAmount}
+  date={itemData.item.readableDate}
+
+  // added new
+  items={itemData.item.items}
+/>
+```
+
+
+#### `components/shop/OrderItem.js`
+``` js
+import React, { useState } from "react";
+
+const OrderItem = (props) => {
+  const [showDetails, setShowDetails] = useState(false);
+
+  return (
+    <View style={styles.orderItem}>
+      // more code..
+
+      <Button
+        color={Colors.primary}
+        title={showDetails ? "Hide Details" : "Show Details"}
+        onPress={() => setShowDetails((prevState) => !prevState)}
+      />
+      {showDetails && (
+        <View style={styles.detailItems}>
+          {props.items.map((cartItem) => (
+            <CartItem
+              key={cartItem.productId}
+              quantity={cartItem.quantity}
+              amount={cartItem.sum}
+              title={cartItem.productTitle}
+              deletable={false}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+};
+```
+
+#### `screens/shop/CartScreen.js`
+``` js
+<CartItem
+  // more code..
+  deletable={true}
+/>
+```
+
+#### `components/shop/CartItem.js`
+``` js
+{ props.deletable && <TouchableOpacity /> }
+```
