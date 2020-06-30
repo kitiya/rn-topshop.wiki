@@ -1310,6 +1310,7 @@ export default UserProductsScreen;
 #### `components/shop/ProductItem.js`
 * Customized the buttons inside the `TouchableComponent`, so the `ProductItem` component can be reusable in both `ProductsOverviewScreen` and `UserProductsScreen` screens
 ``` js
+// Customized the buttons inside the `TouchableComponent`, so the `ProductItem` component can be reusable in both `ProductsOverviewScreen` and `UserProductsScreen` screens
 <TouchableComponent onPress={props.onSelect} useForeground>
   // remove <Button /> components
   <View style={styles.actionsContainer}>{props.children}</View>
@@ -1333,6 +1334,8 @@ const ProductsOverviewScreen = (props) => {
       selectItemHandler(itemData.item.id, itemData.item.title);
     }}
   >
+
+    // moved action buttons to the `ProductsOverviewScreen` 
     <Button
       title="View Details"
       onPress={() => {
