@@ -1219,3 +1219,86 @@ const OrderItem = (props) => {
 ``` js
 { props.deletable && <TouchableOpacity /> }
 ```
+
+
+
+## 177. Building the 'UserProductsScreen
+### <u>Project Code</u>
+#### `navigation/shopNavigator.js`
+``` js
+import UserProductsScreen from "../screens/user/UserProductsScreen";
+
+const AdminNavigator = createStackNavigator(
+  { UserProducts: UserProductsScreen },
+  {
+    navigationOptions: {
+      drawerIcon: (drawerConfig) => (
+        <Ionicons
+          name={Platform.OS === "android" ? "md-create" : "ios-create"}
+          size={23}
+          color={drawerConfig.tintColor}
+        />
+      ),
+    },
+    defaultNavigationOptions: defaultNavOptions,
+  }
+);
+
+const ShopNavigator = createDrawerNavigator(
+  {
+    Products: ProductsNavigator,
+    Orders: OrdersNavigator,
+    Admin: AdminNavigator,
+  },
+  // more code..
+);
+```
+
+#### `screens/user/UserProductsScreen.js` (new)
+``` js
+import React from "react";
+import { FlatList, Platform } from "react-native";
+import { useSelector } from "react-redux";
+import { HeaderButtons, Item } from "react-navigation-header-buttons";
+
+import ProductItem from "../../components/shop/ProductItem";
+import HeaderButton from "../../components/UI/HeaderButton";
+
+const UserProductsScreen = (props) => {
+  const userProducts = useSelector((state) => state.products.userProducts);
+  return (
+    <FlatList
+      keyExtractor={(item) => item.id}
+      data={userProducts}
+      renderItem={(itemData) => (
+        <ProductItem
+          image={itemData.item.imageUrl}
+          title={itemData.item.title}
+          price={itemData.item.price}
+          onViewDetail={() => {}}
+          onAddToCart={() => {}}
+        />
+      )}
+    />
+  );
+};
+
+UserProductsScreen.navigationOptions = (navData) => {
+  return {
+    headerTitle: "Your Products",
+    headerLeft: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Menu"
+          iconName={Platform.OS === "android" ? "md-menu" : "ios-menu"}
+          onPress={() => {
+            navData.navigation.toggleDrawer();
+          }}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+
+export default UserProductsScreen;
+```
