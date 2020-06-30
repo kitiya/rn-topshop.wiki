@@ -1222,7 +1222,7 @@ const OrderItem = (props) => {
 
 
 
-## 177. Building the 'UserProductsScreen
+## 177. Building the `UserProductsScreen`
 ### <u>Project Code</u>
 #### `navigation/shopNavigator.js`
 ``` js
@@ -1301,4 +1301,66 @@ UserProductsScreen.navigationOptions = (navData) => {
 };
 
 export default UserProductsScreen;
+```
+
+
+
+## 1178. Reorganizing the `ProductItem` component
+### <u>Project Code</u>
+#### `components/shop/ProductItem.js`
+* Customized the buttons inside the `TouchableComponent`, so the `ProductItem` component can be reusable in both `ProductsOverviewScreen` and `UserProductsScreen` screens
+``` js
+<TouchableComponent onPress={props.onSelect} useForeground>
+  // remove <Button /> components
+  <View style={styles.actionsContainer}>{props.children}</View>
+</touchableComponent>
+```
+
+#### `screens/shop/ProductsOverviewScreen.js`
+``` js
+const ProductsOverviewScreen = (props) => {
+  const selectItemHandler = (id, title) => {
+    props.navigation.navigate("ProductDetail", {
+      productId: id,
+      productTitle: title,
+    });
+  };
+
+  // more code..
+  <ProductItem
+    // more code..
+    onSelect={() => {
+      selectItemHandler(itemData.item.id, itemData.item.title);
+    }}
+  >
+    <Button
+      title="View Details"
+      onPress={() => {
+        selectItemHandler(itemData.item.id, itemData.item.title);
+      }}
+    />
+    <Button
+      title="To Cart"
+      onPress={() => dispatch(cartActions.addToCart(itemData.item))}
+    />
+  </ProductItem>
+};
+```
+
+#### `screens/user/UserProductsScreen.js`
+``` js
+  <ProductItem
+    // more code..
+    onSelect={() => { /* TODO */ }}
+  >
+    <Button
+      title="Edit"
+      onPress={() => { /* TODO */ }}
+    />
+    <Button
+      title="Delete"
+      onPress={() => { /* TODO */ }}
+    />
+  </ProductItem>
+};
 ```
