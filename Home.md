@@ -1626,7 +1626,7 @@ EditProductScreen.navigationOptions = (navData) => {
 ```
 
 
-## 181. Using `Params` to submit user input
+## 182. Using `Params` to submit user input
 ### <u>Project Code</u>
 #### `screens/user/EditProductScreen.js`
 ``` js
@@ -1663,5 +1663,138 @@ EditProductScreen.navigationOptions = (navData) => {
       </HeaderButtons>
     ),
   };
+};
+```
+
+
+
+## 183. Dispatching Actions for Creating & Update a Product
+### <u>Project Code</u>
+#### `store/actions/product.js`
+``` js
+export const CREATE_PRODUCT = "CREATE_PRODUCT";
+export const UPDATE_PRODUCT = "UPDATE_PRODUCT";
+
+export const createProduct = (title, description, imageUrl, price) => {
+  return {
+    type: CREATE_PRODUCT,
+    productData: {
+      title,
+      description,
+      imageUrl,
+      price,
+    },
+  };
+};
+
+// we need `id` but not `price` for updating a product
+export const updateProduct = (id, title, description, imageUrl) => {
+  return {
+    type: UPDATE_PRODUCT,
+    pid: id,
+    productData: {
+      title,
+      description,
+      imageUrl,
+    },
+  };
+};
+```
+
+
+#### `store/reducer/product.js`
+``` js
+import Product from "../../models/product";
+import {
+  CREATE_PRODUCT,
+  DELETE_PRODUCT,
+  UPDATE_PRODUCT,
+} from "../actions/products";
+
+
+const initialState = {
+  availableProducts: PRODUCTS,
+  userProducts: PRODUCTS.filter((product) => product.ownerId === "u1"),
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case CREATE_PRODUCT:
+      const newProduct = new Product(
+        new Date().toString(),
+        "u1",
+        action.productData.title,
+        action.productData.imageUrl,
+        action.productData.description,
+        action.productData.price
+      );
+
+      return {
+        ...state,
+        availableProducts: state.availableProducts.concat(newProduct),
+        userProducts: state.userProducts.concat(newProduct),
+      };
+    case UPDATE_PRODUCT:
+      const userProductIndex = state.userProducts.findIndex(
+        (prod) => prod.id === action.pid
+      );
+
+      const updatedProduct = new Product(
+        action.pid,
+        state.userProducts[userProductIndex].ownerId,
+        action.productData.title,
+        action.productData.imageUrl,
+        action.productData.description,
+        state.userProducts[userProductIndex].price
+      );
+
+      const updatedUserProducts = [...state.userProducts];
+      updatedUserProducts[userProductIndex] = updatedProduct;
+
+      const availableProductIndex = state.availableProducts.findIndex(
+        (prod) => prod.id === action.pid
+      );
+      const updatedAvailableProducts = [...state.availableProducts];
+      updatedAvailableProducts[availableProductIndex] = updatedProduct;
+
+      console.log("product reducer", updatedAvailableProducts);
+      return {
+        ...state,
+        availableProducts: updatedAvailableProducts,
+        userProducts: updatedUserProducts,
+      };
+
+    case DELETE_PRODUCT:
+      // more code..
+  }
+  return state;
+};
+
+```
+
+
+#### `screens/user/EditProductScreen.js`
+``` js
+import { useSelector, useDispatch } from "react-redux";
+import * as productsActions from "../../store/actions/products";
+
+const EditProductScreen = (props) => {
+  const dispatch = useDispatch();
+
+  const submitHandler = useCallback(() => {
+    if (editedProduct) {
+      dispatch(
+        productsActions.updateProduct(prodId, title, description, imageUrl)
+      );
+    } else {
+      dispatch(
+        productsActions.createProduct(title, description, imageUrl, +price)
+      );
+    }
+  }, [dispatch, prodId, title, description, imageUrl, price]);
+
+  useEffect(() => {
+    props.navigation.setParams({ submit: submitHandler });
+  }, [submitHandler]);
 };
 ```
