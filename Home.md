@@ -1798,3 +1798,68 @@ const EditProductScreen = (props) => {
   }, [submitHandler]);
 };
 ```
+
+
+
+## 184. Time to improve App! - Alert before delete, Card component
+### <u>Project Code</u>
+#### `screens/user/UserProductsScreen.js`
+``` js
+import { Alert } from "react-native";
+
+  // more code..
+  const deleteHandler = (id) => {
+    Alert.alert("Are you sure?", "Do you really want to delete this item?", [
+      {
+        text: "No",
+        style: "default",
+      },
+      {
+        text: "Yes",
+        style: "destructive",
+        onPress: () => {
+          dispatch(productsActions.deleteProduct(id));
+        },
+      },
+    ]);
+  };
+
+  // more code..
+  <Button
+    color={Colors.primary}
+    title="Delete"
+    // using binding also works
+    // onPress={deleteHandler.bind(this,itemData.item.id)}
+    onPress={() => {
+      deleteHandler(itemData.item.id);
+    }}
+  />
+```
+
+
+#### `components/UI/Card.js`
+``` js
+import React from "react";
+import { View, StyleSheet } from "react-native";
+import Colors from "../../constants/Colors";
+
+const Card = (props) => {
+  return (
+    <View style={{ ...styles.card, ...props.style }}>{props.children}</View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    shadowColor: Colors.dark,
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 8,
+    elevation: 5,
+    borderRadius: 10,
+    backgroundColor: Colors.light,
+  },
+});
+
+export default Card;
+```
