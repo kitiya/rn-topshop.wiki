@@ -1369,6 +1369,8 @@ const ProductsOverviewScreen = (props) => {
 ```
 
 
+
+
 ## 179. Deleting a Product item
 ### <u>Project Code</u>
 #### `store/action/products.js`
@@ -1466,5 +1468,88 @@ const UserProductsScreen = (props) => {
     </ProductItem>
   );
 };
+```
 
+
+
+
+## 180. Adding basic editing & navigation logic
+### <u>Project Code</u>
+#### `navigation/shopNavigator.js`
+``` js
+import EditProductScreen from "../screens/user/EditProductScreen";
+
+const AdminNavigator = createStackNavigator(
+  { 
+    UserProducts: UserProductsScreen, 
+    EditProduct: EditProductScreen 
+  },
+  // more code..
+);
+```
+
+#### `screens/user/EditProductScreen.js`
+``` js
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
+
+const EditProductScreen = (props) => {
+  const id = props.navigation.getParam("productId");
+  return (
+    <View>
+      <Text>EDIT {id}</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({});
+
+export default EditProductScreen;
+```
+
+
+#### `screens/user/UserProductsScreen.js`
+``` js
+const UserProductsScreen = (props) => {
+  // more code..
+
+  const editProductHandler = (id) => {
+    props.navigation.navigate("EditProduct", { productId: id });
+  };
+
+  return (
+    // more code..
+    <ProductItem
+      // more code..
+      onSelect={() => {
+        editProductHandler(itemData.item.id);
+      }}
+    >
+      <Button
+        color={Colors.primary}
+        title="Edit"
+        onPress={() => {
+          editProductHandler(itemData.item.id);
+        }}
+      />
+    </ProductItem>
+  );
+};
+
+UserProductsScreen.navigationOptions = (navData) => {
+  return {
+    // more code..
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Add"
+          iconName={Platform.OS === "android" ? "md-add" : "ios-add"}
+          onPress={() => {
+            navData.navigation.navigate("EditProduct");
+          }}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
 ```
