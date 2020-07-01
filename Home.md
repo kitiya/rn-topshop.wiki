@@ -1624,3 +1624,44 @@ EditProductScreen.navigationOptions = (navData) => {
   };
 };
 ```
+
+
+## 181. Using `Params` to submit user input
+### <u>Project Code</u>
+#### `screens/user/EditProductScreen.js`
+``` js
+import React, { useState, useEffect, useCallback } from "react";
+
+const EditProductScreen = (props) => {
+  // more code..
+
+  // useCallback() ensures that
+  // the function inside (console.log()) isn't recreated every time the component re-render
+  // and therefore we avoid entering an infinite loop.
+  const submitHandler = useCallback(() => {
+    console.log("submited!!");
+  }, []);
+
+  useEffect(() => {
+    props.navigation.setParams({ submit: submitHandler });
+  }, [submitHandler]);
+
+};
+
+EditProductScreen.navigationOptions = (navData) => {
+  const submitfn = navData.navigation.getParam("submit");
+
+  return {
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Save"
+          // more code..
+
+          onPress={submitfn}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+```
