@@ -1553,3 +1553,74 @@ UserProductsScreen.navigationOptions = (navData) => {
   };
 };
 ```
+
+
+
+
+## 181. Handling User Input
+### <u>Project Code</u>
+#### `screens/user/EditProductScreen.js`
+``` js
+const EditProductScreen = (props) => {
+  const prodId = props.navigation.getParam("productId");
+  const editedProduct = useSelector((state) =>
+    state.products.userProducts.find((prod) => prod.id === prodId)
+  );
+
+  const [title, setTitle] = useState(editedProduct ? editedProduct.title : "");
+  const [imageUrl, setImageUrl] = useState(
+    editedProduct ? editedProduct.imageUrl : ""
+  );
+  // price can't be changed
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState(
+    editedProduct ? editedProduct.description : ""
+  );
+
+  return (
+    <ScrollView>
+      <View style={styles.form}>
+        <View style={styles.formControl}>
+          <Text style={styles.label}>Title</Text>
+          <TextInput
+            value={title}
+            onChangeText={(text) => setTitle(text)}
+            style={styles.input}
+          />
+        </View>
+        {editedProduct ? null : (
+          <View style={styles.formControl}>
+            <Text style={styles.label}>Price</Text>
+            <TextInput
+              value={price}
+              onChangeText={(text) => setPrice(text)}
+              style={styles.input}
+            />
+          </View>
+        )}
+
+        // more <View> component
+      </View>
+    </ScrollView>
+  );
+};
+
+EditProductScreen.navigationOptions = (navData) => {
+  const productId = navData.navigation.getParam("productId");
+  return {
+    headerTitle: productId ? "Edit Product" : "New Product",
+    headerRight: () => (
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+        <Item
+          title="Save"
+          iconName={
+            Platform.OS === "android" ? "md-save" : "ios-save"
+            // Platform.OS === "android" ? "md-checkmark" : "ios-checkmark"
+          }
+          onPress={() => {}}
+        />
+      </HeaderButtons>
+    ),
+  };
+};
+```
