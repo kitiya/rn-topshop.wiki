@@ -9,3 +9,17 @@
 ```
 $ npm install redux-thunk
 ```
+
+
+## 201. Fetch Products from Server
+### Response from a `fetch` call from Firebase
+``` js
+Object {
+  "-MBNUZ_4lZc-8RIPRjr7": Object {
+    "description": "Canadian mountain hat",
+    "imageUrl": "https://cdn.pixabay.com/photo/2015/11/29/18/29/hat-1069100_1280.jpg",
+    "price": 85.99,
+    "title": "Hat",
+  },
+}
+```
