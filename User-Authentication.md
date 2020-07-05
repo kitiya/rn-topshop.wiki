@@ -41,9 +41,9 @@ import { SOME_KEY } from 'react-native-dotenv'
 ``` js
 {
   "rules": {
-    // ".read": true,
+    ".read": true,
+
     // ".write": true
-    ".read": "auth != null",
     ".write": "auth != null"
   }
 }
