@@ -33,3 +33,18 @@ module.exports = function (api) {
 ``` js
 import { SOME_KEY } from 'react-native-dotenv'
 ```
+
+
+## 218. Using the Token
+### Editing Firebase realtime database [security rules](https://console.firebase.google.com/u/0/project/rn-topshop/database/rn-topshop/rules)
+
+``` js
+{
+  "rules": {
+    // ".read": true,
+    // ".write": true
+    ".read": "auth != null",
+    ".write": "auth != null"
+  }
+}
+```
