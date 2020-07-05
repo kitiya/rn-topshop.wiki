@@ -16,3 +16,20 @@ You can query the [Firebase Auth](https://firebase.google.com/docs/reference/res
 yarn add react-native-dotenv
 ```
 
+* The module `react-native-dotenv` lets you import environment variables from a `.env` file. To make it work, open the `babel.config.js` file and modify presets like below.
+
+``` js
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    // presets: ['babel-preset-expo'],
+    presets: ["module:babel-preset-expo", "module:react-native-dotenv"],
+  };
+};
+
+```
+
+* Usage
+``` js
+import { SOME_KEY } from 'react-native-dotenv'
+```
