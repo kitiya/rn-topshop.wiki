@@ -26,3 +26,8 @@ $ yarn add @react-navigation/native
 ```
 $ expo install react-native-gesture-handler react-native-reanimated react-native-screens react-native-safe-area-context @react-native-community/masked-view
 ```
+To finalize installation of `react-native-gesture-handler`, add the following at the top (make sure it's at the top and there's nothing else before it) of your entry file, such as `index.js` or `App.js`:
+
+``` js
+import 'react-native-gesture-handler';
+```
