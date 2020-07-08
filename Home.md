@@ -3,6 +3,8 @@
 ## 160. Planning the App
 ![wire frame](https://i.imgur.com/IjMraBI.png)
 
+aaa.bb.cc , 6a
+
 
 ## 161. Creating the Basic Project Setup
 ### Creating a new app
