@@ -10,7 +10,7 @@ $ git clone <repo>
 $ yarn install
 ```
 
-## React Navigation
+## React Navigation | [Link](https://reactnavigation.org/docs/getting-started)
 Install the required packages in your React Native project:
 ```
 $ yarn add @react-navigation/native
@@ -30,4 +30,9 @@ To finalize installation of `react-native-gesture-handler`, add the following at
 
 ``` js
 import 'react-native-gesture-handler';
+```
+
+#### Installing the [stack navigator](https://reactnavigation.org/docs/hello-react-navigation#installing-the-stack-navigator-library) library
+```
+$ yarn add @react-navigation/stack
 ```
