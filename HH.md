@@ -36,3 +36,10 @@ import 'react-native-gesture-handler';
 ```
 $ yarn add @react-navigation/stack
 ```
+
+#### Installing the tab navigator
+Possibly the most common style of navigation in mobile apps is [tab-based navigation](https://reactnavigation.org/docs/tab-based-navigation). This can be tabs on the bottom of the screen or on the top below the header (or even instead of a header).
+
+```
+$ yarn add @react-navigation/bottom-tabs
+```
