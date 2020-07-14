@@ -29,6 +29,17 @@ module.exports = function (api) {
 
 ```
 
+* `.env` file
+```
+SOME_KEY = "this_is_an_api_key_12345"
+```
+
+* `.gitignore`
+``` gitignore
+#adding .env into the gitignore file
+.env
+```
+
 * Usage
 ``` js
 import { SOME_KEY } from 'react-native-dotenv'
