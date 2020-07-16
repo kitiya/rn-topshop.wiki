@@ -43,3 +43,11 @@ Possibly the most common style of navigation in mobile apps is [tab-based naviga
 ```
 $ yarn add @react-navigation/bottom-tabs
 ```
+
+
+## `UI Kitten`
+### Install [UI Kitten](https://akveo.github.io/react-native-ui-kitten/docs/guides/getting-started#new-apps)
+```
+$ yarn add @ui-kitten/components @eva-design/eva
+$ expo install react-native-svg@9.13.6
+```
